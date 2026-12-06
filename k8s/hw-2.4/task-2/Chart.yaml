@@ -1,0 +1,6 @@
+apiVersion: v2
+name: web-app
+description: nginx и network-multitool
+type: application
+version: 0.1.0
+appVersion: "1.28"

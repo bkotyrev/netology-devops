@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-web-content
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="ru">
+    <head><meta charset="utf-8"><title>Страница из ConfigMap</title></head>
+    <body>
+      <h1>Привет от Helm!</h1>
+      <p>{{ .Values.nginx.htmlGreeting }}</p>
+      <p>appVersion: {{ .Chart.AppVersion }}; namespace: {{ .Release.Namespace }}.</p>
+      <p>Образ nginx: {{ .Values.nginx.image.repository }}:{{ .Values.nginx.image.tag }}.</p>
+    </body>
+    </html>

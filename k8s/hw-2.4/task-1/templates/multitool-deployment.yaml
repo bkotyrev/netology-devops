@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-multitool
+  labels:
+    app.kubernetes.io/name: multitool
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.multitool.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: multitool
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: multitool
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      containers:
+        - name: multitool
+          image: {{ printf "%s:%s" .Values.multitool.image.repository .Values.multitool.image.tag | quote }}

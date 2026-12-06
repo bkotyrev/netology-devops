@@ -1,0 +1,11 @@
+nginx:
+  htmlGreeting: "Это сообщение из переменной htmlGreeting"
+  image:
+    repository: nginx
+    tag: "1.28-alpine"
+  replicas: 1
+multitool:
+  image:
+    repository: wbitt/network-multitool
+    tag: "latest"
+  replicas: 1
