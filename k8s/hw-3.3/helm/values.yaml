@@ -1,0 +1,14 @@
+image:
+  repository: wbitt/network-multitool
+  tag: latest
+  pullPolicy: IfNotPresent
+
+frontend:
+  replicas: 1
+backend:
+  replicas: 1
+cache:
+  replicas: 1
+
+service:
+  port: 80
